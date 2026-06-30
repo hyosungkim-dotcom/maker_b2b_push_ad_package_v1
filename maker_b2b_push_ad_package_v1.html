@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>메이커 타겟 B2B 푸시 광고 패키지</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    background: #f4f3ee;
+    color: #1a1a19;
+    padding: 2rem 1rem;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+
+  .header {
+    background: #1E2530;
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+  .header-icon {
+    width: 48px; height: 48px;
+    background: rgba(0,184,184,0.18);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 24px;
+  }
+  .header-title { font-size: 21px; font-weight: 600; color: #fff; margin-bottom: 5px; }
+  .header-sub { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.55; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 500;
+    padding: 3px 9px; border-radius: 99px;
+  }
+  .chip-teal { background: rgba(0,184,184,0.2); color: #00B8B8; }
+  .chip-gray { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.15); }
+
+  .section { background: #fff; border-radius: 14px; padding: 1.5rem; margin-bottom: 1rem; border: 1px solid #e8e6df; }
+  .sec-tag { font-size: 10px; font-weight: 600; letter-spacing: .1em; color: #00B8B8; text-transform: uppercase; margin-bottom: 5px; }
+  .sec-title { font-size: 17px; font-weight: 600; color: #1a1a19; margin-bottom: .6rem; }
+  .sec-body { font-size: 13.5px; color: #555; line-height: 1.65; }
+
+  .ch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 1rem; }
+  @media(max-width:560px){ .ch-grid { grid-template-columns: repeat(2,1fr); } }
+  .ch-card { background: #f9f8f4; border: 1px solid #e8e6df; border-radius: 10px; padding: .8rem; }
+  .ch-icon { font-size: 18px; margin-bottom: 5px; }
+  .ch-name { font-size: 11px; font-weight: 600; color: #555; margin-bottom: 2px; }
+  .ch-num { font-size: 17px; font-weight: 700; color: #1a1a19; }
+  .ch-unit { font-size: 11px; font-weight: 400; color: #999; }
+
+  .da-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: .6rem; }
+  @media(max-width:560px){ .da-grid { grid-template-columns: repeat(2,1fr); } }
+  .da-card { background: #fff; border: 1px solid #e8e6df; border-radius: 10px; padding: .7rem .8rem; }
+  .da-icon { font-size: 16px; margin-bottom: 4px; }
+  .da-name { font-size: 12px; font-weight: 600; color: #1a1a19; }
+
+  .subsec-title { font-size: 12px; font-weight: 600; color: #888; margin-top: 1.1rem; margin-bottom: 4px; }
+  .source-note { font-size: 10.5px; color: #bbb; margin-top: 8px; line-height: 1.55; }
+
+  .m-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  @media(max-width:480px){ .m-grid { grid-template-columns: repeat(2,1fr); } }
+  .m-card { background: #f9f8f4; border-radius: 10px; padding: .7rem .8rem; }
+  .m-lbl { font-size: 10.5px; color: #999; margin-bottom: 3px; }
+  .m-val { font-size: 16px; font-weight: 700; color: #1a1a19; }
+  .m-sub { font-size: 10.5px; color: #aaa; margin-top: 2px; }
+
+  .adv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 1rem; }
+  @media(max-width:540px){ .adv-grid { grid-template-columns: repeat(2,1fr); } }
+  .adv-card { background: #f9f8f4; border: 1px solid #e8e6df; border-radius: 10px; padding: .75rem .85rem; }
+  .adv-tier { font-size: 10px; font-weight: 600; color: #00B8B8; margin-bottom: 2px; }
+  .adv-tier-sec { font-size: 10px; font-weight: 600; color: #bbb; margin-bottom: 2px; }
+  .adv-type { font-size: 13px; font-weight: 600; color: #1a1a19; margin-bottom: 2px; }
+  .adv-ex { font-size: 11px; color: #999; line-height: 1.45; }
+
+  .price-box {
+    background: #f9f8f4; border: 1px solid #e8e6df;
+    border-radius: 10px; padding: 1.1rem 1.3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px; margin-top: .8rem;
+  }
+  .price-main { font-size: 25px; font-weight: 700; color: #1a1a19; }
+  .price-hint { font-size: 11px; color: #aaa; margin-top: 3px; }
+  .price-right { text-align: right; }
+  .price-right p { font-size: 12px; color: #555; margin: 2px 0; }
+  .price-right span { color: #aaa; font-size: 11px; display: block; }
+
+  .clist { list-style: none; margin-top: .6rem; }
+  .clist li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 13.5px; color: #555; line-height: 1.55;
+    padding: 9px 0; border-bottom: 1px solid #f0ede6;
+  }
+  .clist li:last-child { border-bottom: none; }
+  .ci {
+    width: 24px; height: 24px; border-radius: 7px;
+    background: rgba(0,184,184,0.1);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 13px; margin-top: 1px;
+  }
+  .clist strong { color: #1a1a19; font-weight: 600; }
+
+  .roadmap-row { display: flex; gap: 8px; margin-top: .9rem; flex-wrap: wrap; }
+  .rm-step { flex: 1; min-width: 140px; background: #f9f8f4; border-radius: 10px; padding: .8rem .9rem; position: relative; }
+  .rm-num { width: 22px; height: 22px; border-radius: 50%; background: #1E2530; color: #00B8B8; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; }
+  .rm-title { font-size: 12.5px; font-weight: 600; color: #1a1a19; margin-bottom: 3px; }
+  .rm-desc { font-size: 11px; color: #999; line-height: 1.5; }
+
+  .footer { text-align: center; font-size: 11px; color: #bbb; margin-top: 1.5rem; padding-bottom: 1rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <div class="header-icon">📢</div>
+    <div>
+      <p class="header-title">메이커 타겟 B2B 푸시 광고 패키지</p>
+      <p class="header-sub">와디즈에서 실제 제품을 판매 중인 사업자 DB를 활용한 외부 광고주 대상 신규 세일즈 상품 아이디어</p>
+      <div class="chips">
+        <span class="chip chip-teal">🎯 사업자 인증 DB</span>
+        <span class="chip chip-teal">✉️ 4채널+DA 패키지</span>
+        <span class="chip chip-gray">신규 세일즈 채널</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01 아이디어 -->
+  <div class="section">
+    <p class="sec-tag">01 · 아이디어</p>
+    <p class="sec-title">서포터에서 메이커로</p>
+    <ul class="clist" style="margin-top:.4rem;">
+      <li><div class="ci">🎯</div><div>서포터(소비자) 대상 푸시가 아닌, 사업자 인증 기반의 <strong>메이커 DB</strong>를 타겟으로 외부 광고주 메시지를 전달하는 B2B 광고 상품</div></li>
+      <li><div class="ci">✅</div><div>실제 제품을 제조·판매하는 검증된 사업자 풀이라 허수 없는 정밀 타겟팅이 가능</div></li>
+      <li><div class="ci">📈</div><div>사업주 DB 확보 및 메시지 전달을 원하는 B2B 솔루션 광고주를 신규 영업해 와디즈 광고 세일즈 다각화</div></li>
+    </ul>
+  </div>
+
+  <!-- 02 상품 구성 -->
+  <div class="section">
+    <p class="sec-tag">02 · 상품 구성</p>
+    <p class="sec-title">메시지 4채널 + DA 배너 지면</p>
+    <p class="sec-body">마케팅 수신 동의 메이커 대상 메시지 발송 + 메이커 전용 페이지 배너 지면을 묶은 통합 패키지.</p>
+
+    <p class="subsec-title">📨 메시지 채널</p>
+    <div class="ch-grid">
+      <div class="ch-card"><div class="ch-icon">✉️</div><p class="ch-name">이메일</p><p class="ch-num">11,483<span class="ch-unit">명</span></p></div>
+      <div class="ch-card"><div class="ch-icon">💬</div><p class="ch-name">LMS</p><p class="ch-num">8,767<span class="ch-unit">명</span></p></div>
+      <div class="ch-card"><div class="ch-icon">🟡</div><p class="ch-name">카카오 친구톡</p><p class="ch-num">5,380<span class="ch-unit">명</span></p></div>
+      <div class="ch-card"><div class="ch-icon">🔔</div><p class="ch-name">앱푸시</p><p class="ch-num">5,380<span class="ch-unit">명</span></p></div>
+    </div>
+    <div class="m-grid" style="grid-template-columns: repeat(2,1fr);">
+      <div class="m-card"><p class="m-lbl">순인원 도달 모수</p><p class="m-val">12,006명</p><p class="m-sub">중복 제거 기준</p></div>
+      <div class="m-card"><p class="m-lbl">대상 조건</p><p class="m-val">정상 메이커</p><p class="m-sub">폐업·휴업·삭제 제외</p></div>
+    </div>
+
+    <p class="subsec-title">🖼️ DA 배너 지면</p>
+    <div class="da-grid">
+      <div class="da-card"><div class="da-icon">🧑‍💼</div><p class="da-name">메이커스튜디오</p></div>
+      <div class="da-card"><div class="da-icon">🏢</div><p class="da-name">메이커센터</p></div>
+      <div class="da-card"><div class="da-icon">📊</div><p class="da-name">비즈센터</p></div>
+      <div class="da-card"><div class="da-icon">📢</div><p class="da-name">광고센터</p></div>
+    </div>
+    <div class="m-grid" style="grid-template-columns: 1fr;">
+      <div class="m-card"><p class="m-lbl">메이커 전용 페이지 평균 DAU</p><p class="m-val">약 20,000명</p><p class="m-sub">최근 7일 평균, 4개 페이지 통합</p></div>
+    </div>
+    <p class="source-note">※ 배너 위치·노출 방식(고정 vs CPM)은 지면 설계 단계에서 별도 확정 필요</p>
+  </div>
+
+  <!-- 03 적합 광고주 -->
+  <div class="section">
+    <p class="sec-tag">03 · 적합 광고주</p>
+    <p class="sec-title">어떤 광고주에게 팔 것인가</p>
+    <div class="adv-grid">
+      <div class="adv-card"><p class="adv-tier">핵심 타겟</p><p class="adv-type">B2B SaaS / 업무툴</p><p class="adv-ex">ERP·회계 SaaS (더존, 비즈냅 등)</p></div>
+      <div class="adv-card"><p class="adv-tier">핵심 타겟</p><p class="adv-type">물류 · 풀필먼트</p><p class="adv-ex">위탁배송·풀필먼트 서비스</p></div>
+      <div class="adv-card"><p class="adv-tier">핵심 타겟</p><p class="adv-type">제조 · 소싱</p><p class="adv-ex">알리바바닷컴, OEM·패키징 업체</p></div>
+      <div class="adv-card"><p class="adv-tier">핵심 타겟</p><p class="adv-type">중소기업 금융</p><p class="adv-ex">기업 대출, 비즈니스 카드</p></div>
+      <div class="adv-card"><p class="adv-tier-sec">세컨더리</p><p class="adv-type">마케팅 툴</p><p class="adv-ex">광고 대행, 인플루언서 플랫폼</p></div>
+      <div class="adv-card"><p class="adv-tier-sec">세컨더리</p><p class="adv-type">교육 · 컨설팅</p><p class="adv-ex">세무·법무 구독, 창업 교육</p></div>
+    </div>
+    <p class="source-note">※ 업체명은 업종 이해를 돕는 예시로, 제휴가 확정된 것은 아님</p>
+  </div>
+
+  <!-- 03.5 니즈 검증 -->
+  <div class="section">
+    <p class="sec-tag">03-1 · 수요 검증</p>
+    <p class="sec-title">광고주 니즈, 어디까지 확인됐나</p>
+    <p class="sec-body">시장이 존재한다는 것과, 광고주가 이 채널에 돈을 쓸 것이란 건 다른 문제. 현재 단계에서 답이 나온 것과 안 나온 것을 구분.</p>
+    <div class="m-grid" style="grid-template-columns: repeat(2,1fr); margin-top:10px;">
+      <div class="m-card" style="background:#eef9f7;">
+        <p class="m-lbl">✅ 확인된 것</p>
+        <ul style="margin:6px 0 0; padding-left:16px; font-size:12px; color:#555; line-height:1.7;">
+          <li>이커머스 셀러 전담 상품(CJ대한통운 풀필먼트 등)이 이미 출시될 만큼 시장 자체는 존재</li>
+          <li>150~200만원 수준은 일반 외부 광고주 입장에서 테스트 가능한 예산 규모</li>
+        </ul>
+      </div>
+      <div class="m-card" style="background:#fff7ed;">
+        <p class="m-lbl">❓ 검증 필요</p>
+        <ul style="margin:6px 0 0; padding-left:16px; font-size:12px; color:#555; line-height:1.7;">
+          <li>기존 영업 방식(필드세일즈·자체DB·메타/구글) 대신 이 채널에 추가 지출할 의향</li>
+          <li>1.2만 모수가 비용 대비 효율적인지</li>
+          <li>광고주의 채널 자체 인지도</li>
+          <li>와디즈 상에서 메이커가 외부 광고에 대한 거부감이 없을지</li>
+        </ul>
+      </div>
+    </div>
+    <p class="source-note">"니즈가 있는 시장"과 "이 채널이 매력적인가"는 다른 질문 — 후자는 파일럿 영업 없이 답할 수 없음.</p>
+  </div>
+
+  <!-- 04 가격 -->
+  <div class="section">
+    <p class="sec-tag">04 · 가격</p>
+    <p class="sec-title">가격 책정 근거</p>
+    <p class="sec-body">"구좌" = 메시지 1.2만 회 발송 + DA 배너 3일 롤링 노출을 묶은 패키지 1회 단위. 가격은 3단계로 산정.</p>
+
+    <p class="subsec-title">STEP 1 · 발송 원가</p>
+    <div class="m-grid" style="grid-template-columns: repeat(2,1fr); margin-top:6px;">
+      <div class="m-card"><p class="m-lbl">메시지 채널 (LMS·카카오)</p><p class="m-val">약 30~50만원</p><p class="m-sub">건당 단가 × 발송 인원 기준 추정치</p></div>
+      <div class="m-card"><p class="m-lbl">DA 배너 (4개 지면)</p><p class="m-val">0원</p><p class="m-sub">와디즈 자체 인벤토리, 별도 발송 비용 없음</p></div>
+    </div>
+
+    <p class="subsec-title">STEP 2 · 타겟 프리미엄 적용</p>
+    <p class="sec-body" style="font-size:13px; margin-top:4px;">메이커 DB는 사업자 인증을 거친 특수 타겟이라, 일반 발송 대비 <strong>2배 프리미엄</strong>을 보수적으로 가정.</p>
+    <div class="m-grid" style="grid-template-columns: 1fr; margin-top:6px;">
+      <div class="m-card"><p class="m-lbl">메시지 원가(30~50만원) × 2배</p><p class="m-val">약 60~100만원</p><p class="m-sub">DA는 원가 0이므로 가격에 별도 가산 없이 결합가치로만 반영</p></div>
+    </div>
+    <p class="source-note">참고: 카카오 공식 단가는 일반 15원/타겟팅 20원(약 33% 차이). 2배 가정은 이를 보수적으로 상향한 것으로, 직접 입증하는 자료는 없는 추정치.</p>
+
+    <p class="subsec-title">STEP 3 · 최종 제안가</p>
+    <div class="price-box">
+      <div>
+        <p class="price-main">150 – 200만원<span style="font-size:14px;font-weight:400;color:#aaa">/구좌</span></p>
+        <p class="price-hint">파일럿 가격 · 메시지 1.2만 회 + DA 3일 롤링</p>
+      </div>
+      <div class="price-right">
+        <p><span>발송 원가</span> 약 30~50만원/구좌</p>
+        <p><span>정상가 목표</span> 250~300만원/구좌</p>
+      </div>
+    </div>
+    <p class="source-note">※ 본 가격은 원가 + 추정 프리미엄 기반 1차 가설가이며, 실제 적정가는 파일럿 집행 후 광고주 반응으로 재산정 필요.</p>
+  </div>
+
+  <!-- 05 고려사항 -->
+  <div class="section">
+    <p class="sec-tag">05 · 고려사항</p>
+    <p class="sec-title">선결 과제</p>
+    <ul class="clist">
+      <li><div class="ci">⚖️</div><div><strong>법무 확인 (최우선)</strong> — 메이커 동의 범위가 외부 광고 발송을 커버하는지, 개인정보보호법 저촉 여부 검토.</div></li>
+      <li><div class="ci">🟡</div><div><strong>카카오 정책</strong> — 친구톡 제3자 광고 발송 허용 여부 및 심사 통과 가능성.</div></li>
+      <li><div class="ci">👥</div><div><strong>모수 확대 여지</strong> — 정상 메이커 22,702명 중 동의자 53%(12,006명). 동의 재유도로 확대 가능.</div></li>
+      <li><div class="ci">🧪</div><div><strong>파일럿 선행</strong> — 물류·SaaS 1~2개 광고주로 저가 테스트 후 성과 데이터 확보.</div></li>
+      <li><div class="ci">📣</div><div><strong>포지셔닝</strong> — 볼륨보다 "사업자 인증 검증 DB"라는 품질로 어필.</div></li>
+    </ul>
+  </div>
+
+  <!-- 06 로드맵 -->
+  <div class="section">
+    <p class="sec-tag">06 · 실행 로드맵</p>
+    <p class="sec-title">다음 단계</p>
+    <div class="roadmap-row">
+      <div class="rm-step"><div class="rm-num">1</div><p class="rm-title">법무·카카오 확인</p><p class="rm-desc">동의 범위 및 발송 가능 여부</p></div>
+      <div class="rm-step"><div class="rm-num">2</div><p class="rm-title">동의 재유도</p><p class="rm-desc">미동의 메이커 모수 확대</p></div>
+      <div class="rm-step"><div class="rm-num">3</div><p class="rm-title">파일럿 유치</p><p class="rm-desc">1~2개 광고주 저가 테스트</p></div>
+      <div class="rm-step"><div class="rm-num">4</div><p class="rm-title">정식 상품화</p><p class="rm-desc">성과 기반 가격 상향·출시</p></div>
+    </div>
+  </div>
+
+  <!-- 출처 -->
+  <div class="section" style="background:#f9f8f4;">
+    <p class="sec-tag">데이터 출처</p>
+    <ul class="clist">
+      <li><div class="ci">🗄️</div><div><strong>Snowflake</strong> — 메이커 동의 현황·상태(NOTIFICATION_CHANNEL_ALL, CORPORATION_MEMBER), 페이지 UV/PV(WADITAG_TAGVIEW_V). 기준일 2026-06-29.</div></li>
+      <li><div class="ci">🟡</div><div><strong>카카오 비즈니스 가이드</strong> — 메시지 발송 단가(일반 15원/타겟팅 20원). 메이커 DB 프리미엄을 직접 입증하진 않음.</div></li>
+      <li><div class="ci">💭</div><div><strong>가격 추정치 한계</strong> — 메시지 발송 단가 및 타겟 프리미엄(2배 가정)은 업계 일반 추정값으로, 와디즈 실측 데이터 아님.</div></li>
+    </ul>
+    <p class="source-note">내부 아이디어 공유용 초안. 상품화 시 법무 검토 및 원가 재확인 필요.</p>
+  </div>
+
+  <p class="footer">Wadiz AD Business Team · 2026.06</p>
+</div>
+</body>
+</html>
